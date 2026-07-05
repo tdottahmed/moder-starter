@@ -1,5 +1,7 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid } from 'lucide-react';
+import { BookOpen, FolderGit2, History, LayoutGrid, Users } from 'lucide-react';
+import ActivityLogController from '@/actions/App/Http/Controllers/ActivityLogController';
+import UserController from '@/actions/App/Http/Controllers/UserController';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -21,6 +23,18 @@ const mainNavItems: NavItem[] = [
         title: 'Dashboard',
         href: dashboard(),
         icon: LayoutGrid,
+    },
+    {
+        title: 'Users',
+        href: UserController.index.url(),
+        icon: Users,
+        permission: 'users.view',
+    },
+    {
+        title: 'Activity log',
+        href: ActivityLogController.index.url(),
+        icon: History,
+        permission: 'activity-log.view',
     },
 ];
 

@@ -52,7 +52,9 @@ class ProfileController extends Controller
 
         Auth::logout();
 
-        $user->delete();
+        // Self-service deletion should permanently remove the account, unlike
+        // the admin-initiated (reversible, soft) delete in UserController.
+        $user->forceDelete();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
